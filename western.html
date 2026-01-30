@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WESTERN PROVINCE</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', Arial, sans-serif;
+      background: url('images/ChatGPT Image Oct 27, 2025, 03_02_18 PM.png')
+        no-repeat center center fixed;
+      background-size: cover;
+      color: #ffffff;
+    }
+
+    /* lighter overlay so the background is visible */
+    .overlay {
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 2.5rem 1.5rem 3rem;
+    }
+
+    .page-container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .header h1 {
+      letter-spacing: 0.2em;
+      font-size: clamp(2.4rem, 5vw, 3rem); /* bigger letters */
+      text-transform: uppercase;
+    }
+
+    .header p {
+      margin-top: 0.8rem;
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin-inline: auto;
+      line-height: 1.7;
+      color: #c9f7d4; /* soft green text */
+    }
+
+    /* navigation */
+    .links {
+      margin-bottom: 2.5rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      padding: 0.65rem 1.9rem;
+      border-radius: 999px;
+      border: 1px solid #4caf50;     /* green */
+      color: #e8ffe9;
+      background: rgba(0, 0, 0, 0.45);
+      transition: 0.25s;
+    }
+
+    nav a:hover {
+      background: #4caf50;
+      color: #021a06;
+    }
+
+    /* content sections – neat alignment */
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      align-items: stretch; /* equal card heights per row */
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 18px;
+      padding: 1.6rem 1.6rem 1.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h2 {
+      font-size: 1.4rem; /* bigger card titles */
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8ee08f; /* bright green */
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .list-title {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #9cf5a0;
+      font-size: 0.9rem;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    ul li::before {
+      content: "• ";
+      color: #66bb6a;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      text-align: center;
+      color: #d1f7d6;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="page-container">
+
+      <div class="header">
+        <h1>THE WESTERN PROVINCE</h1>
+        <p>
+          Discover Rwanda’s Western Province – home to Lake Kivu, green hills,
+          busy trading centers and rich cultural heritage.
+        </p>
+      </div>
+
+      <div class="links">
+        <nav>
+          <a href="province.html">Home</a>
+          <a href="northern.html">Northern Province</a>
+          <a href="eastern.html">Eastern Province</a>
+          <a href="southern.html">Southern Province</a>
+          <a href="kigali.html">Kigali City</a>
+        </nav>
+      </div>
+
+      <section class="content-grid">
+        <!-- Card 1: Overview -->
+        <article class="card">
+          <h2>Overview</h2>
+          <p>
+            Western Province is one of Rwanda’s five provinces. It stretches
+            along the shores of Lake Kivu and the Congo–Nile divide, mixing
+            fresh lake breeze, volcanic soils and dynamic towns. It is known
+            for beautiful landscapes and strong economic activity.
+          </p>
+        </article>
+
+        <!-- Card 2: Districts -->
+        <article class="card">
+          <h2>Districts</h2>
+          <p class="list-title">Districts in Western Province</p>
+          <ul>
+            <li>Karongi</li>
+            <li>Ngororero</li>
+            <li>Nyabihu</li>
+            <li>Nyamasheke</li>
+            <li>Rubavu</li>
+            <li>Rusizi</li>
+            <li>Rutsiro</li>
+          </ul>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+            The provincial capital is Kibuye (Karongi), a calm town on Lake Kivu.
+          </p>
+        </article>
+
+        <!-- Card 3: Tourism -->
+        <article class="card">
+          <h2>Tourism & Nature</h2>
+          <p>
+            Western Province is a key tourism region with Lake Kivu beaches,
+            islands and hot springs. Visitors enjoy boat rides, hiking and
+            lakefront relaxation in towns such as Karongi and Rubavu.
+          </p>
+          <p style="margin-top: 0.5rem;">
+            The area links to Nyungwe and Gishwati–Mukura forests, making it
+            important for conservation and eco‑tourism.
+          </p>
+        </article>
+
+        <!-- Card 4: Economy & Culture -->
+        <article class="card">
+          <h2>Economy & Culture</h2>
+          <p class="list-title">Main activities</p>
+          <ul>
+            <li>Tea and coffee plantations on green hills.</li>
+            <li>Fishing and transport on Lake Kivu.</li>
+            <li>Cross‑border trade in Rubavu and Rusizi.</li>
+          </ul>
+          <p style="margin-top: 0.5rem;">
+            The province is rich in culture, with traditional dances, crafts
+            and strong community life that reflect Rwanda’s western spirit.
+          </p>
+        </article>
+      </section>
+
+      <p class="footer-note">
+        &copy; 2024 Done by Asheri Lucky David - All Rights Reserved.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

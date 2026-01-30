@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Southern Province, Rwanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', Arial, sans-serif;
+            background: url('images/Visit Rwanda_ Gisenyi_.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #14562A;
+        }
+        nav {
+            background: white;
+            text-align: center;
+            padding: 1.2em 0 1.2em 0;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px white;
+            margin: 2.2em auto 2.5em auto;
+            max-width: 900px;
+            display: flex;
+            justify-content: center;
+            gap: 2em;
+            flex-wrap: wrap;
+            font-family: 'Montserrat', Verdana, sans-serif;
+            font-size: 1.1em;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            background: forestgreen;
+            padding: 0.5em 0.85em;
+            border-radius: 10px;
+            min-width: 45px;
+            margin: 0 0.1em;
+            font-weight: 600;
+            font-size: 1.0em;
+            letter-spacing: .9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 16px white;
+            transition: all 0.27s;
+            position: relative;
+        }
+        nav a .nav-icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+            filter: drop-shadow(0 0 2px limegreen);
+            vertical-align: middle;
+        }
+        .container {
+            background: rgba(255,255,255,0.9);
+            max-width: 820px;
+            margin: 56px auto;
+            border-radius: 26px;
+            box-shadow: 0 12px 48px rgba(26,80,37,0.19);
+            padding: 36px 28px 28px 28px;
+        }
+        h1 {
+            text-align: center;
+            color: #218838;
+            margin-bottom: 16px;
+            letter-spacing: 3px;
+            font-size: 3rem;
+        }
+        p {
+            text-align: center;
+            font-size: 1.5rem;
+            line-height: 1.7;
+            margin-top: 0;
+            font-weight: 600;
+        }
+        .images {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            margin: 40px 0 28px 0;
+        }
+        .image-space {
+            flex: 1;
+            min-width: 180px;
+            max-width: 220px;
+            height: 260px;
+            background: linear-gradient(135deg, #57c97b 15%, #b4f7c3 100%);
+            border-radius: 18px;
+            box-shadow: 0 2px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            outline-offset: -8px;
+            transition: background 0.2s, outline-color 0.2s;
+            overflow: hidden;
+        }
+        .image-space img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.25s ease-in-out;
+        }
+        .image-space img:hover {
+            transform: scale(1.05);
+        }
+        @media (max-width: 800px) {
+            .container { padding: 18px; }
+            .images { flex-direction: column; gap: 18px; }
+            .image-space { height: 180px; min-height: 140px; max-width: 100%;}
+            .image-space img { border-radius: 10px; }
+            h1 { font-size: 2.2rem; }
+            p { font-size: 1.08rem;}
+        }
+        footer {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: #329d57;
+            letter-spacing: 1.2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Southern Province, Rwanda</h1>
+        <nav>
+            <a href="province.html"><span class="nav-icon">🏠</span>Home</a>
+            <a href="eastern.html"><span class="nav-icon">Eastern Province</span></a>
+            <a href="northern.hmtl"><span class="nav-icon">Northern Province</span></a>
+            <a href="western.hmtl"><span class="nav-icon">Western Province</span></a>
+            <a href="kigali.html"><span class="nav-icon">Kigali City</span></a>
+        </nav>
+        <p>
+            Discover the lush green landscapes and vibrant spirit of Rwanda's Southern Province! From rolling tea plantations to the enchanting Nyungwe Forest, this region offers breathtaking sights and warm hospitality to every visitor.
+        </p>
+        <div class="images">
+            <div class="image-space"><img src="images/image.png" alt="south"></div>
+            <div class="image-space"><img src="images/nyanza.jpg" alt="nyanza"></div>
+            <div class="image-space"><img src="images/bird.jpg" alt="nyungwe"></div>
+            <div class="image-space"><img src="images/museum.jpg" alt="butare"></div>
+        </div>
+        <p>
+            Visit historic Nyanza, the cultural heart of Rwanda, or explore the lively town of Huye. The Southern Province awaits you with scenic views and unforgettable adventures!
+        </p>
+        <footer>
+            &copy; 2025 Southern Province Highlights
+        </footer>
+    </div>
+</body>
+</html>

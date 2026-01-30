@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rwanda Provinces & Districts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    body {
+      background: linear-gradient(to right, PaleGreen, AliceBlue);
+      font-family: 'Segoe UI', Verdana, Geneva, sans-serif;
+      color: darkslategray;
+      font-size: larger;
+      min-height: 100vh;
+    }
+    header {
+      background: MediumSeaGreen;
+      text-align: center;
+      color: White;
+      padding: 2em 0 1em 0;
+      border-radius: 0 0 32px 32px;
+      letter-spacing: 1.5px;
+      box-shadow: 0 6px 24px Green;
+      margin-bottom: 2em;
+    }
+    .container-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 2em;
+      max-width: 100vw;
+      margin: 0 auto;
+      min-height: 600px;
+    }
+    .sidebar {
+      min-width: 220px;
+      max-width: 260px;
+      background: linear-gradient(135deg, MediumSeaGreen 80%, PaleGreen 100%);
+      color: white;
+      border-radius: 18px;
+      box-shadow: 0 0 18px 2px honeydew;
+      padding: 2em 1em 2em 1.5em;
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+      align-items: flex-start;
+      font-size: 1.01em;
+      height: fit-content;
+      position: sticky;
+      top: 2em;
+      z-index: 1;
+    }
+    .sidebar h3 {
+      margin: 0 0 .7em 0;
+      font-size: 1.21em;
+      color: white;
+      letter-spacing: 1px;
+      text-align: left;
+      font-family: 'Segoe UI', Verdana, Geneva, sans-serif;
+      padding-bottom: .7em;
+      border-bottom: 2px solid PaleGreen;
+      width: 100%;
+    }
+    .sidebar a {
+      display: block;
+      text-decoration: none;
+      color: white;
+      background: forestgreen;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px 1px PaleGreen;
+      margin-bottom: .7em;
+      padding: .7em 1em .7em 1.2em;
+      font-weight: bold;
+      letter-spacing: .5px;
+      transition: background 0.2s;
+      width: 90%;
+    }
+    .sidebar a:hover {
+      background: Green;
+      color: PaleGreen;
+    }
+    .main-content { 
+      flex: 1 1 0%;
+      min-width: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+    }
+    .province-section {
+      background: White;
+      border-radius: 22px;
+      box-shadow: 0 2px 18px honeydew;
+      margin-bottom: 2em;
+      width: 100%; 
+      padding: 2em 2.5em 2.5em 2.5em;
+      border-left: 5px solid PaleGreen;
+      border-right: 5px solid PaleGreen;
+      box-sizing: border-box;
+    }
+    .province-section img {
+      width: 100%;
+      max-width: 350px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 1.2em;
+      box-shadow: 0 2px 18px aliceblue;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      border: 3px solid PaleGreen;
+    }
+    h1 {
+      font-size: 2.5em;
+      color: white;
+      letter-spacing: 2px;
+      margin-bottom: 0.25em;
+    }
+    h2 {
+      color: MediumSeaGreen;
+      letter-spacing: 1px;
+      margin-top: 1.7em;
+      margin-bottom: .7em;
+      border-bottom: 2px solid honeydew;
+      padding-bottom: .2em;
+    }
+    .desc {
+      margin: 0.7em 0 1.3em 0;
+      color: green;
+      font-size: 1.12em;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%; /* 100% width of province box */
+      margin: 2em 0;
+      background: White;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px palegreen;
+      font-size: 1.08em;
+      border: 4px solid PaleGreen;
+    }
+    th, td {
+      border: 2px solid MediumSeaGreen;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: PaleGreen;
+      color: forestgreen;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    caption {
+      caption-side: top;
+      font-size: 1.18em;
+      color: mediumseagreen;
+      letter-spacing: 1px;
+      font-weight: bold;
+      padding: 1em;
+    }
+    tfoot td {
+      background: honeydew;
+      font-weight: bold;
+      color: forestgreen;
+      font-size: 1.08em;
+    }
+    footer {
+      background: honeydew;
+      color: darkslategray;
+      text-align: center;
+      padding: 1.5em 0 1em 0;
+      border-radius: 0 0 18px 18px;
+      font-size: 1.06em;
+      letter-spacing: 1.2px;
+      box-shadow: 0 -4px 20px palegreen;
+      width: 100%;
+      margin: 2em 0 0 0;
+    }
+    @media (max-width: 1000px) {
+      .container-row { flex-direction: column; gap: 0; }
+      .sidebar { width: 100%; max-width: 100%; border-radius: 18px; position: static;}
+      .main-content { width: 100%; }
+      .province-section { width: 100%; margin: 2em 0; }
+    }
+    @media (max-width: 700px) {
+      .province-section { padding: 1em 0.3em 1em 0.3em; width: 100%;}
+      table { font-size: 0.99em; width: 100%;}
+      .main-content { padding-left: 0;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Provinces and Districts of Rwanda</h1>
+    <p>Explore all Rwandan provinces and their districts</p>
+  </header>
+  <div class="container-row">
+    <nav class="sidebar">
+      <h3>More about Provinces</h3>
+      <a href="kigali.html" target="_blank">Kigali City</a>
+      <a href="southern.html" target="_blank">Southern Province</a>
+      <a href="eastern.html" target="_blank">Eastern Province</a>
+      <a href="northern.html" target="_blank">Northern Province</a>
+      <a href="western.html" target="_blank">Western Province</a>
+    </nav>
+    <div class="main-content">
+      <div class="province-section">
+        <img src="images/2.jpg" alt="Kigali City" >
+        <h2>Kigali City</h2>
+        <div class="desc">Kigali City is Rwanda's capital 
+        and the hub for business, government, and culture, it has the following districts:</div>
+        <ol start="1">
+          <li>Kicukiro</li>
+          <li>Gasabo</li>
+          <li>Nyarugenge</li>
+        </ol>
+      </div>
+      <div class="province-section">
+        <img src="images/4.jpg" alt="Southern Province">
+        <h2>Southern Province</h2>
+        <div class="desc">Southern Province is rich in culture, home to Nyanza, 
+        green hills, and historic sites, it has the following districts:</div>
+        <ol class="district-list" start="4">
+          <li>Ruhango</li>
+          <li>Huye</li>
+          <li>Kamonyi</li>
+          <li>Nyanza</li>
+          <li>Gisagara</li>
+          <li>Nyamagabe</li>
+          <li>Muhanga</li>
+          <li>Nyaruguru</li>
+        </ol>
+      </div>
+      <div class="province-section">
+        <img src="images/1.jpg" alt="Eastern Province">
+        <h2>Eastern Province</h2>
+        <div class="desc">Eastern Province is Rwanda's largest, known 
+        for Akagera National Park and beautiful savannah, it has the following districts:</div>
+        <ol start="12">
+          <li>Rwamagana</li>
+          <li>Gatsibo</li>
+          <li>Nyagatare</li>
+          <li>Kirehe</li>
+          <li>Ngoma</li>
+          <li>Bugesera</li>
+          <li>Kayonza</li>
+        </ol>
+      </div>
+      <div class="province-section">
+        <img src="images/3.jpg" alt="Northern Province">
+        <h2>Northern Province</h2>
+        <div class="desc">Northern Province is famous for volcanoes,
+        gorilla trekking, and stunning landscapes, it has the following districts:</div>
+        <ol start="19">
+          <li>Burera</li>
+          <li>Gicumbi</li>
+          <li>Musanze</li>
+          <li>Gakenke</li>
+          <li>Rulindo</li>
+        </ol>
+      </div>
+      <div class="province-section">
+        <img src="images/5.jpg" alt="Western Province">
+        <h2>Western Province</h2>
+        <div class="desc">Western Province has Lake Kivu, tea plantations, 
+        beautiful scenery, and adventure tourism, it has the following districts:</div>
+        <ol start="24">
+          <li>Karongi</li>
+          <li>Ngororero</li>
+          <li>Nyabihu</li>
+          <li>Rusizi</li>
+          <li>Nyamasheke</li>
+          <li>Rubavu</li>
+          <li>Rutsiro</li>
+        </ol>
+      </div>
+      <div class="province-section">
+        <h2>Rwanda Districts Population Data in 2024</h2>
+        <div class="desc">The following table shows the population of each district in Rwanda as of 2024:</div>
+      </div>
+      <table>
+        <caption>POPULATION OF THE DISTRICTS</caption>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Province</th>
+            <th>District</th>
+            <th>Population</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>101</td>
+            <td rowspan="3">Kigali City</td>
+            <td>Kicukiro</td>
+            <td>345,000</td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>Gasabo</td>
+            <td>530,000</td>
+          </tr>
+          <tr>
+            <td>103</td>
+            <td>Nyarugenge</td>
+            <td>350,000</td>
+          </tr>
+          <tr>
+            <td>201</td>
+            <td rowspan="8">Southern</td>
+            <td>Ruhango</td>
+            <td>316,000</td>
+          </tr>
+          <tr><td>202</td><td>Huye</td><td>328,000</td></tr>
+          <tr><td>203</td><td>Kamonyi</td><td>415,000</td></tr>
+          <tr><td>204</td><td>Nyanza</td><td>323,000</td></tr>
+          <tr><td>205</td><td>Gisagara</td><td>330,000</td></tr>
+          <tr><td>206</td><td>Nyamagabe</td><td>343,000</td></tr>
+          <tr><td>207</td><td>Muhanga</td><td>357,000</td></tr>
+          <tr><td>208</td><td>Nyaruguru</td><td>319,000</td></tr>
+          <tr>
+            <td>301</td>
+            <td rowspan="7">Eastern</td>
+            <td>Rwamagana</td>
+            <td>330,000</td>
+          </tr>
+          <tr><td>302</td><td>Gatsibo</td><td>435,000</td></tr>
+          <tr><td>303</td><td>Nyagatare</td><td>465,000</td></tr>
+          <tr><td>304</td><td>Kirehe</td><td>355,000</td></tr>
+          <tr><td>305</td><td>Ngoma</td><td>340,000</td></tr>
+          <tr><td>306</td><td>Bugesera</td><td>368,000</td></tr>
+          <tr><td>307</td><td>Kayonza</td><td>321,000</td></tr>
+          <tr>
+            <td>401</td>
+            <td rowspan="5">Northern</td>
+            <td>Burera</td>
+            <td>340,000</td>
+          </tr>
+          <tr><td>402</td><td>Gicumbi</td><td>396,000</td></tr>
+          <tr><td>403</td><td>Musanze</td><td>409,000</td></tr>
+          <tr><td>404</td><td>Gakenke</td><td>351,000</td></tr>
+          <tr><td>405</td><td>Rulindo</td><td>323,000</td></tr>
+          <tr>
+            <td>501</td>
+            <td rowspan="7">Western</td>
+            <td>Karongi</td>
+            <td>356,000</td>
+          </tr>
+          <tr><td>502</td><td>Ngororero</td><td>333,000</td></tr>
+          <tr><td>503</td><td>Nyabihu</td><td>294,000</td></tr>
+          <tr><td>504</td><td>Rusizi</td><td>419,000</td></tr>
+          <tr><td>505</td><td>Nyamasheke</td><td>381,000</td></tr>
+          <tr><td>506</td><td>Rubavu</td><td>403,000</td></tr>
+          <tr><td>507</td><td>Rutsiro</td><td>324,000</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">TOTAL</td>
+            <td>14,756,000</td>
+          </tr>
+        </tfoot>
+      </table>
+      <footer>
+        &copy; 2025 Rwanda Districts and Provinces Resource | Created by ASHERI LUCKY DAVID.
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
